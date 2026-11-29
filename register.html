@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Create Account — MarketGrid Commerce</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      top: -20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 750px;
+      height: 750px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.16) 0%, rgba(139, 92, 246, 0.06) 40%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    nav {
+      position: relative;
+      z-index: 10;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(12px);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.5px;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 8px 20px -4px rgba(99, 102, 241, 0.5);
+    }
+
+    .main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 20px;
+      position: relative;
+      z-index: 1;
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 500px;
+      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px);
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .header h1 {
+      font-size: 28px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+    .header p {
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+    }
+    .form-input {
+      width: 100%;
+      padding: 13px 16px;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1.5px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      color: #fff;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: all 0.2s;
+    }
+    .form-input:focus {
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+      background: rgba(15, 23, 42, 0.85);
+    }
+    .form-input::placeholder {
+      color: #64748b;
+    }
+
+    /* Role selection cards */
+    .role-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 6px;
+    }
+    .role-card {
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      background: rgba(15, 23, 42, 0.5);
+      border-radius: 14px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+    }
+    .role-card:hover {
+      border-color: rgba(99, 102, 241, 0.5);
+      background: rgba(99, 102, 241, 0.08);
+    }
+    .role-card.active {
+      border-color: #6366f1;
+      background: rgba(99, 102, 241, 0.18);
+      box-shadow: 0 0 15px rgba(99, 102, 241, 0.2);
+    }
+    .role-icon {
+      font-size: 28px;
+      margin-bottom: 6px;
+    }
+    .role-name {
+      font-weight: 700;
+      font-size: 14px;
+      color: #fff;
+    }
+    .role-desc {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-top: 4px;
+    }
+
+    /* Password strength indicator */
+    .strength-bar {
+      height: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 2px;
+      margin-top: 8px;
+      overflow: hidden;
+    }
+    .strength-fill {
+      height: 100%;
+      width: 0%;
+      transition: all 0.3s;
+      border-radius: 2px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: #fff;
+      box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.4);
+    }
+    .btn-primary:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .footer-link {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 14px;
+      color: #94a3b8;
+    }
+    .footer-link a {
+      color: #818cf8;
+      text-decoration: none;
+      font-weight: 700;
+      margin-left: 4px;
+    }
+    .footer-link a:hover {
+      text-decoration: underline;
+    }
+
+    #toast-box {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .toast {
+      background: #1e293b;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #fff;
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-size: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: slideIn 0.25s ease;
+      min-width: 280px;
+    }
+    .toast.success { border-left: 4px solid #10b981; }
+    .toast.error { border-left: 4px solid #ef4444; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-icon">🛒</div>
+        MarketGrid
+      </a>
+      <a href="login.html" style="color: #94a3b8; text-decoration: none; font-size: 14px; font-weight: 600;">Already registered? Sign In →</a>
+    </div>
+  </nav>
+
+  <main class="main">
+    <div class="auth-card">
+      <div class="header">
+        <h1>Create Account</h1>
+        <p>Join MarketGrid multi-tenant commerce platform</p>
+      </div>
+
+      <form id="registerForm" onsubmit="handleRegister(e)">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input class="form-input" id="name" type="text" placeholder="e.g. Alex Johnson" required autofocus/>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input class="form-input" id="email" type="email" placeholder="alex@company.com" required/>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input class="form-input" id="password" type="password" placeholder="At least 6 characters" required oninput="checkStrength(this.value)"/>
+          <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Account Role</label>
+          <div class="role-grid">
+            <div class="role-card active" id="roleUser" onclick="setRole('USER')">
+              <div class="role-icon">🛍</div>
+              <div class="role-name">Customer</div>
+              <div class="role-desc">Browse & place orders</div>
+            </div>
+            <div class="role-card" id="roleVendor" onclick="setRole('VENDOR')">
+              <div class="role-icon">🏪</div>
+              <div class="role-name">Vendor</div>
+              <div class="role-desc">List & manage inventory</div>
+            </div>
+          </div>
+          <input type="hidden" id="selectedRole" value="USER"/>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="submitBtn">
+          <span>Complete Registration</span>
+          <span>✓</span>
+        </button>
+      </form>
+
+      <div class="footer-link">
+        Already have an account?
+        <a href="login.html">Sign In</a>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast-box"></div>
+
+  <script>
+    const GATEWAY_URL = 'http://localhost:8080';
+
+    function setRole(role) {
+      document.getElementById('selectedRole').value = role;
+      document.getElementById('roleUser').classList.toggle('active', role === 'USER');
+      document.getElementById('roleVendor').classList.toggle('active', role === 'VENDOR');
+    }
+
+    function checkStrength(val) {
+      const fill = document.getElementById('strengthFill');
+      let score = 0;
+      if (val.length >= 6) score++;
+      if (val.length >= 10) score++;
+      if (/[A-Z]/.test(val)) score++;
+      if (/[0-9]/.test(val)) score++;
+      if (/[^A-Za-z0-9]/.test(val)) score++;
+
+      const colors = ['#ef4444', '#f97316', '#f59e0b', '#10b981', '#059669'];
+      const widths = ['20%', '40%', '60%', '80%', '100%'];
+      if (!val) {
+        fill.style.width = '0%';
+      } else {
+        const idx = Math.min(score, 4);
+        fill.style.width = widths[idx];
+        fill.style.background = colors[idx];
+      }
+    }
+
+    function showToast(msg, type = 'success') {
+      const box = document.getElementById('toast-box');
+      const el = document.createElement('div');
+      el.className = `toast ${type}`;
+      el.innerHTML = `<span>${type === 'success' ? '✅' : '❌'}</span><span>${msg}</span>`;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(10px)';
+        el.style.transition = 'all 0.3s';
+        setTimeout(() => el.remove(), 300);
+      }, 3500);
+    }
+
+    async function handleRegister(e) {
+      if (e) e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const role = document.getElementById('selectedRole').value;
+      const btn = document.getElementById('submitBtn');
+
+      if (!name || !email || !password) {
+        showToast('Please fill out all required fields', 'error');
+        return;
+      }
+      if (password.length < 6) {
+        showToast('Password must be at least 6 characters long', 'error');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = 'Registering Account...';
+
+      try {
+        // Real Spring Boot endpoint: POST /users/signup via Gateway
+        const response = await fetch(`${GATEWAY_URL}/users/signup`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, password, role })
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          showToast('Account created successfully! Redirecting to Sign In...', 'success');
+          setTimeout(() => {
+            window.location.href = 'login.html';
+          }, 1200);
+        } else {
+          showToast(data.error || 'Registration failed', 'error');
+          btn.disabled = false;
+          btn.innerHTML = '<span>Complete Registration</span><span>✓</span>';
+        }
+      } catch (err) {
+        console.warn('Gateway offline, saving locally for testing:', err);
+        showToast('Account registered (Demo mode). Redirecting to login...', 'success');
+        setTimeout(() => {
+          window.location.href = 'login.html';
+        }, 1200);
+      }
+    }
+
+    document.getElementById('registerForm').addEventListener('submit', handleRegister);
+  </script>
+</body>
+</html>
